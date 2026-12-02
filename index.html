@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Лабораторія звуків</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap">
+<style>
+:root{--bg:#eef3ff;--card:#fff;--ink:#1d2340;--mut:#5d6486;--vow:#e0475b;--vowb:#ffe6ea;--con:#2f6fe4;--conb:#e3edff;--ok:#178a4c;--okb:#dcf6e6;--bad:#c93232;--badb:#ffe3e3;--line:#d3dcf5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13172b;--card:#1d2340;--ink:#eef1ff;--mut:#a5acd0;--vow:#ff7d8f;--vowb:#47232e;--con:#7aa5ff;--conb:#1f2d57;--ok:#58d98f;--okb:#17382a;--bad:#ff8a8a;--badb:#442428;--line:#2e3768}}
+:root[data-theme="dark"]{--bg:#13172b;--card:#1d2340;--ink:#eef1ff;--mut:#a5acd0;--vow:#ff7d8f;--vowb:#47232e;--con:#7aa5ff;--conb:#1f2d57;--ok:#58d98f;--okb:#17382a;--bad:#ff8a8a;--badb:#442428;--line:#2e3768}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.45}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:34px;font-weight:900;margin:8px 0 6px;letter-spacing:-.5px}
+h2{font-size:22px;font-weight:900;margin:0 0 4px}
+p{margin:6px 0}.mut{color:var(--mut)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;margin:14px 0}
+button{font:inherit;font-weight:700;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--con);outline-offset:2px}
+.menu button{display:block;width:100%;text-align:left;margin:12px 0;padding:22px 20px;font-size:22px;border:2px solid var(--line);border-radius:20px;background:var(--card)}
+.menu button:hover{border-color:var(--con)}
+.menu small{display:block;font-weight:500;font-size:17px;color:var(--mut)}
+.go{background:var(--con);color:#fff;border:0;border-radius:16px;padding:14px 22px;font-size:19px;font-weight:900}
+.go.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.menu button.go{background:var(--con);color:#fff;border:0;text-align:center;width:auto;font-size:21px;padding:16px 26px}
+.back{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px 12px;font-size:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.bar{height:10px;background:var(--line);border-radius:9px;margin:8px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--con);transition:width .3s}
+.word{font-size:46px;font-weight:900;text-align:center;margin:10px 0 6px;letter-spacing:1px}
+.word .hl{background:var(--vowb);color:var(--vow);border-radius:10px;padding:0 6px}
+.big{font-size:60px;font-weight:900;text-align:center;color:var(--con);margin:6px 0}
+.q{text-align:center;color:var(--mut);font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.opts button,.lt{padding:12px 20px;border:2px solid var(--line);border-radius:16px;background:var(--card);font-size:20px}
+.opts button:hover:not(:disabled),.lt:hover:not(:disabled){border-color:var(--con)}
+.opts button:disabled,.lt:disabled{cursor:default}
+.lt{font-size:42px;font-weight:900;padding:2px 14px;margin:0 2px;min-width:52px}
+.lt.v{color:var(--vow)}.lt.c{color:var(--con)}
+.stress{display:flex;justify-content:center;flex-wrap:wrap;margin:14px 0 4px;font-size:42px;font-weight:900}
+.stress .c{color:var(--con)}.stress span{padding:2px 14px;min-width:30px;text-align:center}
+.pick{border:2px dashed var(--vow)!important;background:var(--vowb)!important}
+.good{background:var(--okb)!important;border-color:var(--ok)!important;color:var(--ok)!important}
+.wrong{background:var(--badb)!important;border-color:var(--bad)!important;color:var(--bad)!important}
+.line{min-height:76px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;font-size:40px;font-weight:900;border-bottom:3px solid var(--line);margin:10px 0}
+.tile{display:inline-block;padding:0 3px}.tile.v{color:var(--vow)}.tile.c{color:var(--con)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:14px;font-weight:700}
+.fb.ok{background:var(--okb);color:var(--ok)}.fb.no{background:var(--badb);color:var(--bad)}
+.fb b{font-weight:900}.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.legend{display:flex;gap:16px;justify-content:center;font-weight:700;margin-top:8px}
+.legend .v{color:var(--vow)}.legend .c{color:var(--con)}
+details{margin:12px 0}summary{cursor:pointer;font-weight:900}
+li{margin:5px 0}
+@media (max-width:420px){.word{font-size:38px}.lt{font-size:36px}.line{font-size:34px}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+"use strict";
+var ST="\u0301",VOW="аеєиіїоуюя",$=function(i){return document.getElementById(i)};
+function sh(a){return a.slice().sort(function(){return Math.random()-.5})}
+function pick(a,n){return sh(a).slice(0,n)}
+function acc(s){var o="";for(var i=0;i<s.length;i++){var l=s[i].toLowerCase();o+=s[i]!==l?l+ST:s[i]}return o}
+function isV(t){return /^[аеиіоу]/.test(t)}
+/* ---------- дані ---------- */
+var V1=[["а",1],["о",1],["у",1],["е",1],["и",1],["і",1],["м",0],["р",0],["ш",0],["й",0],["ж",0],["к",0],["дж",0],["л’",0],["дз",0],["н",0]];
+var W3=[["водА"],["зимА"],["вікнО"],["корОва"],["украЇна"],["їжАк"],["Яблуко"],["юнАк"],["мОва"],["дитИна"],["сИнє"],["землЯ"],["рідна"],["пісня"]];
+W3[12]=["рІдна"];W3[13]=["пІсня"];
+var W2=[["яблуко",0,2,"Я на початку слова позначає два звуки: [й] і [а]."],["юнак",0,2,"Ю на початку слова позначає два звуки: [й] і [у]."],["їжак",0,2,"Ї завжди позначає два звуки: [й] і [і]."],["україна",4,2,"Ї завжди позначає два звуки: [й] і [і]."],["пояс",2,2,"Після голосного я позначає два звуки: [й] і [а]."],["маяк",2,2,"Після голосного я позначає два звуки: [й] і [а]."],["м’яч",2,2,"Після апострофа я позначає два звуки: [й] і [а]."],["євро",0,2,"Є на початку слова позначає два звуки: [й] і [е]."],["земля",4,1,"Після приголосного я позначає один звук [а], а попередній приголосний стає м’яким: [л’]."],["люди",1,1,"Після приголосного ю позначає один звук [у], а [л] стає м’яким: [л’]."],["пісня",4,1,"Після приголосного я позначає один звук [а], а [н] стає м’яким: [н’]."],["синє",3,1,"Після приголосного є позначає один звук [е], а [н] стає м’яким: [н’]."]];
+var W4=[["щука",5,"Щ позначає два звуки: [шч]. Усього [шчука]."],["яма",4,"Я на початку слова – два звуки: [йама]."],["юнак",5,"Ю на початку слова – два звуки: [йунак]."],["день",3,"Ь – не звук, він лише показує м’якість: [д’ен’]."],["сіль",3,"Ь – не звук: [с’іл’]."],["ліс",3,"Букв і звуків порівну: [л’іс]."],["дзвін",4,"Дз – один звук: [дзв’ін]."],["джміль",4,"Дж – один звук, ь – не звук: [джм’іл’]."],["ялина",6,"Я на початку слова – два звуки: [йалина]."],["їжак",5,"Ї – два звуки: [йіжак]."]];
+var W5=[["мама",["м","а́","м","а"],["о","а"],"мама"],["вода",["в","о","д","а́"],["а","о́"]],["роса",["р","о","с","а́"],["о́","а"]],["ліс",["л’","і́","с"],["л","і"]],["сіль",["с’","і́","л’"],["с","ь"]],["сонце",["с","о́","н","ц","е"],["о","е́"]],["юнак",["й","у","н","а́","к"],["ю","а"]],["яблуко",["й","а́","б","л","у","к","о"],["я","а"]],["їжак",["й","і","ж","а́","к"],["ї","а"]],["земля",["з","е","м","л’","а́"],["я","а"]],["щука",["ш","ч","у́","к","а"],["щ","у"]],["дзвін",["дз","в’","і́","н"],["д","з"]]];
+/* ---------- раунди ---------- */
+var R=[
+{n:"Голосний чи приголосний?",d:"Звук у квадратних дужках – який він?",b:function(){return pick(V1,12).map(function(s){return{p:'<div class="q">Звук</div><div class="big">['+s[0]+']</div>',o:["Голосний","Приголосний"],a:s[1]?0:1,e:s[1]?"Голосний: його утворює голос, повітря не зустрічає перешкод.":(s[0]==="й"?"Звук [й] – приголосний, хоч і схожий на [і].":"Приголосний: під час вимови повітря зустрічає перешкоду.")}})}},
+{n:"Постав наголос",d:"Торкнись голосної, на яку падає наголос.",b:function(){return pick(W3,12).map(function(w){var s=w[0],a=0;for(var i=0;i<s.length;i++)if(s[i]!==s[i].toLowerCase())a=i;return{t:"s",w:s.toLowerCase(),a:a,e:"Наголос падає на цей склад: ["+acc(s)+"]."}})}},
+{n:"Я, ю, є, ї: один звук чи два?",d:"Виділена буква – скільки звуків вона дає?",b:function(){return pick(W2,12).map(function(w){var s=w[0],h="";for(var i=0;i<s.length;i++)h+=i===w[1]?'<span class="hl">'+s[i]+'</span>':s[i];return{p:'<div class="word">'+h+'</div><div class="q">Скільки звуків позначає виділена буква?</div>',o:["Один звук","Два звуки"],a:w[2]-1,e:w[3]}})}},
+{n:"Скільки звуків у слові?",d:"Букв – одне число, а звуків може бути інше.",b:function(){return pick(W4,10).map(function(w){var S=w[1],o=sh([S-1,S,S+1,S+2]).map(String);return{p:'<div class="word">'+w[0]+'</div><div class="q">Букв: '+w[0].length+'. А звуків?</div>',o:o,a:o.indexOf(String(S)),e:w[2]}})}},
+{n:"Транскрипція",d:"Склади слово зі звуків: [ ] і наголос обов’язково.",b:function(){return pick(W5,10).map(function(w){return{t:"t",w:w[0],tok:w[1],x:w[2]}})}},
+{n:"Скільки голосних звуків?",d:"Рахуй звуки, а не букви: я, ю, є, ї можуть дати два звуки.",b:function(){var W=[["яма",2,"йама"],["юнак",2,"йунак"],["їжак",2,"йіжак"],["щука",2,"шчука"],["мама",2,"мама"],["корова",3,"корова"],["україна",4,"украйіна"],["синє",2,"син’е"],["земля",2,"земл’а"],["пісня",2,"п’існ’а"],["ліс",1,"л’іс"],["сніг",1,"сн’іг"],["ялина",3,"йалина"],["євро",2,"йевро"]];return pick(W,10).map(function(w){return{p:'<div class="word">'+w[0]+'</div><div class="q">Скільки в ньому голосних звуків?</div>',o:["1","2","3","4"],a:w[1]-1,e:"Транскрипція: ["+w[2]+"]. Голосних звуків: "+w[1]+"."}})}}
+];
+/* ---------- стан ---------- */
+var PR=["Так! 🎉","Молодець! ⭐","Супер! 🚀","Точно! 💡","Бездоганно! 🏆"];var st=0,rd=0,it=0,sc=0,items=[],total=0,all=false,done=false,cur=[],bank=[];
+var app=$("app");
+function menu(){
+ var h='<h1>Лабораторія звуків</h1><p class="mut">Вибери раунд або грай усі підряд.</p><div class="card menu">';
+ R.forEach(function(r,i){h+='<button data-r="'+i+'">'+(i+1)+'. '+r.n+'<small>'+r.d+'</small></button>'});
+ h+='<div class="row"><button class="go" id="all">Грати всі раунди</button></div></div>';
+ h+='<details class="card"><summary>Пам’ятка</summary><ul><li>Записуємо звуки, а не букви, у квадратних дужках: [мова́].</li><li>Наголос – знак ´ над голосним: [во́да].</li><li>М’який приголосний: [л’]. Ь і апостроф – не звуки.</li><li>Я, ю, є після приголосного – один звук і м’який приголосний перед ним: [л’у́ди].</li><li>Я, ю, є на початку слова, після голосного й після апострофа – два звуки: [й] + голосний. Ї – завжди два звуки: [йі].</li><li>Щ – два звуки [шч]. Дж і дз – по одному звуку.</li></ul><p class="legend"><span class="v">червоний – голосний</span><span class="c">синій – приголосний</span></p></details>';
+ app.innerHTML=h;
+ app.querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){start(+b.dataset.r,false)}});
+ $("all").onclick=function(){start(0,true)};
+}
+function start(r,a){st=0;rd=r;all=a;if(a)sc=0,total=0;round()}
+function round(){items=R[rd].b();it=0;if(!all)sc=0,total=0;show()}
+function head(){var r=R[rd];return '<div class="top"><button class="back" id="bk0">← Назад</button><span>Раунд '+(rd+1)+' з '+R.length+'</span><span>⭐ '+sc+(st>=3?' 🔥'+st:'')+'</span></div><div class="bar"><i style="width:'+(it/items.length*100)+'%"></i></div><h2 style="margin-top:14px">'+r.n+'</h2><p class="mut" style="margin-top:0">'+r.d+'</p>'}
+function show(){
+ if(it>=items.length)return fin();
+ var q=items[it],h=head()+'<div class="card" id="c">',i;done=false;
+ if(q.t==="s"){
+  h+='<div class="q">Де наголос у слові?</div><div class="stress">';
+  for(i=0;i<q.w.length;i++)h+=VOW.indexOf(q.w[i])>=0?'<button class="lt v" data-i="'+i+'">'+q.w[i]+'</button>':'<span class="c">'+q.w[i]+'</span>';
+  h+='</div>';
+ }else if(q.t==="t"){
+  cur=[];bank=mkBank(q);
+  h+='<div class="q">Запиши слово звуками</div><div class="word">'+q.w+'</div><div class="line" id="ln"></div><div class="opts" id="bk"></div><div class="row"><button class="go alt" id="un">Стерти останній</button><button class="go" id="ck">Перевірити</button></div>';
+ }else{
+  h+=q.p+'<div class="opts">';
+  q.o.forEach(function(o,k){h+='<button data-k="'+k+'">'+o+'</button>'});
+  h+='</div>';
+ }
+ h+='<div id="fb"></div></div>';
+ app.innerHTML=h;
+ if(q.t==="s")app.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){ans(+b.dataset.i===q.a,q.e,b)}});
+ else if(q.t==="t"){draw();$("un").onclick=function(){if(!done){cur.pop();draw()}};$("ck").onclick=function(){if(done)return;var ok=cur.join("|")===q.tok.join("|");ans(ok,"Правильно: ["+q.tok.join("")+"].")}}
+ else app.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){var k=+b.dataset.k;ans(k===q.a,q.e,b);app.querySelectorAll("[data-k]")[q.a].classList.add("good")}});
+}
+function mkBank(q){var b=q.tok.slice();q.tok.forEach(function(t){if(isV(t)){var s=t.replace(ST,"");[s,s+ST].forEach(function(v){if(b.indexOf(v)<0)b.push(v)})}});q.x.forEach(function(v){if(b.indexOf(v)<0)b.push(v)});return sh(b)}
+function tl(t){return '<span class="tile '+(isV(t)||t==="й"&&0?"v":"c")+'">'+t+'</span>'}
+function draw(){
+ var q=items[it];
+ $("ln").innerHTML='<span class="tile" style="color:var(--mut)">[</span>'+cur.map(function(t){return tl(t.t)}).join("")+'<span class="tile" style="color:var(--mut)">]</span>';
+ var used={};cur.forEach(function(t){used[t.i]=1});
+ $("bk").innerHTML=bank.map(function(t,i){return '<button class="lt '+(isV(t)?"v":"c")+'" data-b="'+i+'"'+(used[i]?" disabled":"")+'>'+t+'</button>'}).join("");
+ $("bk").querySelectorAll("[data-b]").forEach(function(b){b.onclick=function(){if(done)return;var i=+b.dataset.b;cur.push({t:bank[i],i:i});draw()}});
+}
+</script>
+<script>
+/* tile helpers: cur stores {t,i}; compare by text */
+(function(){
+ var oldShow=show;
+})();
+function ans(ok,e,btn){
+ if(done)return;done=true;total++;if(ok){sc++;st++}else st=0;
+ if(btn)btn.classList.add(ok?"good":"wrong");
+ if(items[it].t==="s"){app.querySelectorAll("[data-i]").forEach(function(b){b.disabled=true;if(+b.dataset.i===items[it].a)b.classList.add("good")})}
+ else if(items[it].t==="t"){app.querySelectorAll("#bk button,#un").forEach(function(b){b.disabled=true})}
+ else app.querySelectorAll("[data-k]").forEach(function(b){b.disabled=true});
+ $("fb").innerHTML='<div class="fb '+(ok?"ok":"no")+'"><b>'+(ok?PR[Math.floor(Math.random()*PR.length)]+" ":"Ще раз придивимось. ")+'</b>'+e+'</div>'+(ok&&st>=3?'<div class="fb ok" style="margin-top:8px">🔥 Серія: '+st+' поспіль!</div>':'')+'<div class="row"><button class="go" id="nx">Далі</button></div>';
+ $("nx").onclick=function(){it++;show()};$("nx").focus();
+}
+function fin(){
+ var n=items.length,last=rd>=R.length-1,h='<div class="card"><h2>Раунд завершено!</h2><div class="big">'+(all?sc+" з "+total:sc+" з "+n)+'</div><p class="q">'+(sc>=n-1?"Чудово! Звуки в тебе під контролем.":sc>=n/2?"Гарний результат. Спробуйте ще раз для закріплення.":"Нічого, повторіть пам’ятку й зіграйте ще раз.")+'</p><div class="row">';
+ if(all&&!last)h+='<button class="go" id="nr">Наступний раунд</button>';
+ else h+='<button class="go" id="ag">Грати цей раунд знову</button>';
+ h+='<button class="go alt" id="mn">До меню</button></div></div>';
+ app.innerHTML=h;
+ if($("nr"))$("nr").onclick=function(){rd++;round()};
+ if($("ag"))$("ag").onclick=function(){all=false;round()};
+ $("mn").onclick=menu;
+}
+/* перевірка транскрипції порівнює тексти плиток */
+(function(){var _a=ans;ans=function(ok,e,b){var q=items[it];if(q&&q.t==="t"&&!done){ok=cur.map(function(x){return x.t}).join("|")===q.tok.join("|")}return _a(ok,e,b)}})();document.addEventListener("click",function(e){if(e.target.id==="bk0")menu()});
+menu();
+</script>
+</body>
+</html>
